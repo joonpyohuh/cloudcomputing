@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MediNoti AI · 병원용 스마트 노티 솔루션</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============== NAV ============== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="brand">
+      <span class="brand-mark">⬢</span>
+      <span class="brand-text">MediNoti <em>AI</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#problem">문제</a></li>
+      <li><a href="#solution">솔루션</a></li>
+      <li><a href="#architecture">아키텍처</a></li>
+      <li><a href="#security">보안</a></li>
+      <li><a href="#demo">시연</a></li>
+    </ul>
+    <div class="nav-progress"><div class="bar"></div></div>
+  </div>
+</nav>
+
+<!-- ============== HERO ============== -->
+<section id="hero" class="hero">
+  <div class="hero-bg">
+    <div class="grid"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+  <div class="container hero-content">
+    <span class="chip">클라우드 컴퓨팅 · 팀 프로젝트 발표</span>
+    <h1 class="hero-title">
+      간호사의 말을, <br />
+      <span class="grad">AI가 안전하게 기록</span>합니다.
+    </h1>
+    <p class="hero-sub">
+      음성(STT) 기반 노티 입력 + Amazon Bedrock 기반 자동 요약·분류<br />
+      <strong>병원 데이터는 단 한 발짝도 인터넷으로 나가지 않습니다.</strong>
+    </p>
+    <div class="hero-cta">
+      <a href="#problem" class="btn primary">발표 시작 ↓</a>
+      <a href="#architecture" class="btn ghost">아키텍처 보기</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">0</div><div class="lbl">데이터 학습 사용</div></div>
+      <div class="stat"><div class="num">100%</div><div class="lbl">VPC 내부 통신</div></div>
+      <div class="stat"><div class="num">E2E</div><div class="lbl">KMS 종단간 암호화</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- ============== PROBLEM ============== -->
+<section id="problem" class="section section-dark">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">01 · Problem</span>
+      <h2>병원에서 매일 일어나는 <span class="hl">"노티 배달 사고"</span></h2>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="ic">🏃‍♀️</div>
+        <h3>간호사는 정신없이 바쁩니다</h3>
+        <p>한 명이 환자 수십 명을 케어. 인계·투약·처치가 끊임없이 이어집니다.</p>
+      </div>
+      <div class="problem-card">
+        <div class="ic">🗣️</div>
+        <h3>구두 인계 중심</h3>
+        <p>"302호 홍길동 환자 혈압 높아서 약 바꿈" 같은 말로 빠르게 전달됩니다.</p>
+      </div>
+      <div class="problem-card">
+        <div class="ic">⚠️</div>
+        <h3>받아적다 놓치는 사고</h3>
+        <p>중요 정보 누락 · 오기재 · 환자 혼동 → 의료사고로 이어질 수 있음.</p>
+      </div>
+      <div class="problem-card highlight">
+        <div class="ic">🔐</div>
+        <h3>그렇다고 ChatGPT는?</h3>
+        <p>환자 개인정보(PHI/PII)가 외부 회사 서버로 전송 → <b>병원에서 절대 허용 X</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SOLUTION ============== -->
+<section id="solution" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">02 · Solution</span>
+      <h2>말하면, AI가 <span class="hl">알아서 정리</span>합니다.</h2>
+      <p class="lead">간호사가 휴대폰 앱에 말로 노티만 남기면, AI가 자동으로 비식별화·요약·분류해서 병원 시스템에 기록합니다.</p>
+    </div>
+
+    <!-- Interactive demo card -->
+    <div class="demo-card" id="demo">
+      <div class="demo-left">
+        <div class="mic-wrap">
+          <button class="mic-btn" id="micBtn" aria-label="음성 입력 데모">
+            <span class="mic-ring"></span>
+            <span class="mic-core">🎙️</span>
+          </button>
+          <p class="mic-hint">버튼을 눌러 데모를 재생하세요</p>
+        </div>
+        <div class="speech-bubble">
+          <span class="bubble-label">간호사 음성 입력</span>
+          <p id="speechText">"302호 홍길동 환자 혈압 높아서 약 바꿈"</p>
+        </div>
+      </div>
+
+      <div class="demo-arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-label">AWS Bedrock</div>
+      </div>
+
+      <div class="demo-right">
+        <div class="result-card" id="resultCard">
+          <div class="result-head">
+            <span class="result-title">AI 자동 요약 결과</span>
+            <span class="status-dot"></span>
+          </div>
+          <div class="result-row">
+            <span class="k">병실</span>
+            <span class="v" id="rRoom">302호</span>
+          </div>
+          <div class="result-row">
+            <span class="k">환자</span>
+            <span class="v mask" id="rName">홍XX (마스킹)</span>
+          </div>
+          <div class="result-row">
+            <span class="k">카테고리</span>
+            <span class="v tag" id="rCat">투약 변경</span>
+          </div>
+          <div class="result-row">
+            <span class="k">중요도</span>
+            <span class="v badge high" id="rPriority">높음</span>
+          </div>
+          <div class="result-row">
+            <span class="k">요약</span>
+            <span class="v" id="rSummary">고혈압으로 인한 처방 약물 교체</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- features -->
+    <div class="features">
+      <div class="feature">
+        <div class="f-num">01</div>
+        <h4>실시간 STT 입력</h4>
+        <p>음성을 텍스트로 즉시 변환. 간호사는 손이 자유롭습니다.</p>
+      </div>
+      <div class="feature">
+        <div class="f-num">02</div>
+        <h4>PHI/PII 자동 마스킹</h4>
+        <p>환자명·등록번호 등 민감정보는 클라우드 보내기 전 마스킹.</p>
+      </div>
+      <div class="feature">
+        <div class="f-num">03</div>
+        <h4>Bedrock 자동 요약</h4>
+        <p>Claude 모델이 카테고리·중요도까지 자동으로 분류·정리.</p>
+      </div>
+      <div class="feature">
+        <div class="f-num">04</div>
+        <h4>암호화 저장</h4>
+        <p>DynamoDB에 KMS 키로 잠궈서 안전하게 보관.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ARCHITECTURE ============== -->
+<section id="architecture" class="section section-dark">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">03 · Architecture</span>
+      <h2>모든 LLM 추론은 <span class="hl">VPC 내부망</span>에서 완결됩니다.</h2>
+      <p class="lead">외부 인터넷 트래픽 원천 차단 · AWS PrivateLink 기반 폐쇄망 아키텍처</p>
+    </div>
+
+    <!-- Interactive Architecture Diagram -->
+    <div class="arch-wrap">
+      <div class="arch-stage">
+        <!-- Step buttons -->
+        <div class="arch-steps">
+          <button class="step-btn active" data-step="1"><span>1</span> 말하기</button>
+          <button class="step-btn" data-step="2"><span>2</span> 비식별화</button>
+          <button class="step-btn" data-step="3"><span>3</span> 폐쇄망 전송</button>
+          <button class="step-btn" data-step="4"><span>4</span> 요약·저장</button>
+        </div>
+
+        <!-- Diagram -->
+        <div class="arch-diagram">
+
+          <!-- Hospital side -->
+          <div class="zone hospital">
+            <div class="zone-label">🏥 병원 내부망</div>
+            <div class="node node-nurse" data-step-target="1">
+              <div class="node-ic">👩‍⚕️</div>
+              <div class="node-name">간호사 모바일 앱</div>
+              <div class="node-sub">STT 입력</div>
+            </div>
+          </div>
+
+          <!-- Tunnel -->
+          <div class="tunnel">
+            <div class="tunnel-label">🔒 Direct Connect / VPN<br/>(전용선 · 암호화 터널)</div>
+            <div class="tunnel-pulse"></div>
+          </div>
+
+          <!-- AWS side -->
+          <div class="zone aws">
+            <div class="zone-label">☁️ AWS VPC (병원 전용 계정)</div>
+
+            <div class="subnet">
+              <div class="subnet-label">Private Subnet</div>
+              <div class="node node-mask" data-step-target="2">
+                <div class="node-ic">🛡️</div>
+                <div class="node-name">Lambda</div>
+                <div class="node-sub">PHI/PII 마스킹</div>
+              </div>
+              <div class="node node-endpoint" data-step-target="3">
+                <div class="node-ic">🔗</div>
+                <div class="node-name">VPC Endpoint</div>
+                <div class="node-sub">PrivateLink</div>
+              </div>
+              <div class="node node-bedrock" data-step-target="3">
+                <div class="node-ic">🧠</div>
+                <div class="node-name">Amazon Bedrock</div>
+                <div class="node-sub">Claude · 요약</div>
+              </div>
+              <div class="node node-db" data-step-target="4">
+                <div class="node-ic">🗄️</div>
+                <div class="node-name">DynamoDB</div>
+                <div class="node-sub">KMS 암호화 저장</div>
+              </div>
+            </div>
+
+            <div class="no-internet">
+              <span>🚫 Internet Gateway 미경유</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Step description -->
+        <div class="arch-desc" id="archDesc">
+          <h4>1. 말하기 (음성 입력)</h4>
+          <p>간호사가 모바일 앱에 환자 상태를 말합니다. STT가 텍스트로 실시간 변환합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SECURITY ============== -->
+<section id="security" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">04 · Why Bedrock?</span>
+      <h2>왜 하필 <span class="hl">AWS Bedrock</span>인가?</h2>
+      <p class="lead">"클라우드 API 호출"이 아니라, <b>"우리 병원 전용 폐쇄망 서버에 LLM을 올려놓고 쓰는 것"</b>과 기술적으로 동일합니다.</p>
+    </div>
+
+    <div class="compare">
+      <div class="compare-card bad">
+        <div class="c-head">
+          <span class="tag-bad">❌ 일반 AI API (예: ChatGPT)</span>
+        </div>
+        <ul>
+          <li>퍼블릭 인터넷으로 데이터 전송 → <b>유출 위험</b></li>
+          <li>입력 데이터가 모델 학습에 활용될 수 있음</li>
+          <li>병원 보안 정책 통과 ❌</li>
+          <li>중간자 공격(MITM) 가능성</li>
+        </ul>
+      </div>
+
+      <div class="vs">VS</div>
+
+      <div class="compare-card good">
+        <div class="c-head">
+          <span class="tag-good">✅ AWS Bedrock</span>
+        </div>
+        <ul>
+          <li><b>VPC Endpoint(PrivateLink)</b>로 내부망에서만 통신</li>
+          <li><b>Zero Data Retention</b> · 학습에 절대 미사용</li>
+          <li>KMS 종단간 암호화 (AWS도 원문 못 봄)</li>
+          <li>온프레미스급 보안 = 병원 통과 ✅</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Security pillars -->
+    <div class="pillars">
+      <div class="pillar">
+        <div class="p-ic">🔗</div>
+        <h4>PrivateLink</h4>
+        <p>Bedrock VPC 엔드포인트로 인터넷 게이트웨이 미경유</p>
+      </div>
+      <div class="pillar">
+        <div class="p-ic">🚇</div>
+        <h4>Direct Connect / VPN</h4>
+        <p>병원↔AWS 구간도 전용선·암호화 터널만 사용</p>
+      </div>
+      <div class="pillar">
+        <div class="p-ic">🛡️</div>
+        <h4>Zero Data Retention</h4>
+        <p>입력 프롬프트는 FM 학습에 사용되지 않음</p>
+      </div>
+      <div class="pillar">
+        <div class="p-ic">🔐</div>
+        <h4>KMS 암호화</h4>
+        <p>In-Transit · At-Rest 전 구간 고객 관리형 키 적용</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CLOSING ============== -->
+<section class="section section-dark closing">
+  <div class="container closing-inner">
+    <div class="section-head center">
+      <span class="eyebrow">05 · Wrap-up</span>
+      <h2>한 줄 요약</h2>
+    </div>
+    <div class="oneliner">
+      <p>
+        <span>"말하기만 하세요.</span>
+        <span class="grad"> 나머지는 AI가, 안전하게.</span><span>"</span>
+      </p>
+    </div>
+    <div class="closing-grid">
+      <div class="cg-card">
+        <div class="cg-k">현장 효율</div>
+        <p>음성 입력 한 번으로 노티 기록 완료</p>
+      </div>
+      <div class="cg-card">
+        <div class="cg-k">의료 안전</div>
+        <p>구두 인계 오류·누락 최소화</p>
+      </div>
+      <div class="cg-card">
+        <div class="cg-k">보안 신뢰</div>
+        <p>온프레미스급 폐쇄망 + 무학습 보장</p>
+      </div>
+    </div>
+    <div class="thanks">감사합니다 🙇‍♂️</div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <span>MediNoti AI · 클라우드 컴퓨팅 발표 자료</span>
+    <span>Built with AWS Bedrock · Lambda · PrivateLink · KMS</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
